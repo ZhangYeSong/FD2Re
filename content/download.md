@@ -1,6 +1,6 @@
 # 游戏下载
 
-当前版本：**v1.3.0**，提供以下两种下载方式，任选其一：
+当前版本：**v1.3.0**，提供以下三种下载方式，任选其一：
 
 ### 方式一：直接下载
 
@@ -18,3 +18,8 @@ xattr -cr FD2Re_macos_v1.3.0.app
 
 ### 方式二：QQ群附件
 加入 QQ 群 **829066411**，在群文件附件中下载最新版本。
+
+### 方式三：Google Drive
+[点击前往 Google Drive 下载](https://drive.google.com/drive/folders/1q21Azrrep6WiGRGpDrUyCz1P0_RrBQ9a?usp=sharing)
+
+适合直链下载较慢的海外玩家。
