@@ -34,6 +34,7 @@
       <a href="?page=magics"    data-page="magics">✨ 魔法特技</a>
       <a href="?page=changelog" data-page="changelog">📋 更新日志</a>
       <a href="?page=download"  data-page="download">⬇️ 游戏下载</a>
+      <a href="?page=cheats"    data-page="cheats">🔑 使用秘籍</a>
       <a href="?page=links"     data-page="links">🔗 友情链接</a>
     </div>
   </nav>
@@ -71,6 +72,13 @@
     unit:    (el, q) => FD2Codex.renderUnit(el, +q.get('id')),
     items:   (el, q) => FD2Codex.renderItems(el, q.get('id')),
     magics:  (el, q) => FD2Codex.renderMagics(el, q.get('id')),
+    // 秘籍说明（markdown）+ 图鉴数据生成的 ID 查询表
+    cheats:  async el => {
+      const res = await fetch('content/cheats.md');
+      if (!res.ok) throw new Error(res.status);
+      el.innerHTML = `<div class="markdown">${marked.parse(await res.text())}</div>`;
+      await FD2Codex.renderCheatIds(el.firstElementChild);
+    },
   };
   // 子页面在侧边栏高亮哪一项
   const navOf = page => page === 'unit' || page === 'enemies' ? 'units' : page === 'basics' ? 'level' : page;

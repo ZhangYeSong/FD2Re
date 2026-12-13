@@ -397,6 +397,37 @@
     setTimeout(() => row.scrollIntoView({ block: 'center' }), 0);
   }
 
-  window.FD2Codex = { load, renderUnits, renderUnit, renderItems, renderMagics,
+  // ---------- 秘籍页：人物 / 物品 / 魔法 ID 查询表 ----------
+  async function renderCheatIds(el) {
+    await load();
+    const cell = (id, html, name) => `<div class="id-cell" data-name="${esc(name)}"><code>${id}</code>${html}</div>`;
+    const sec = (title, cells) => `<section class="id-sec"><h3>${title}</h3><div class="id-grid">${cells.join('')}</div></section>`;
+    const firstOrder = u => (u.joins && u.joins[0]) ? u.joins[0].order : 999;
+    const roots = db.players.filter(u => u.id === u.root && u.joins && u.joins.length)
+      .sort((a, b) => firstOrder(a) - firstOrder(b) || a.id - b.id);
+    let html = `<h2 id="ids">ID 查询</h2>
+      <div class="cx-filter"><input type="search" placeholder="搜索名称或 ID…" id="id-search"></div>
+      ${sec('人物 ID', roots.map(u => cell(u.id, unitLink(u, { text: u.key }), u.key)))}`;
+    for (const c of ['武器', '防具', '道具', '其他']) {
+      const list = db.itemList.filter(i => i.cat === c && i.id !== 10000);
+      if (list.length) html += sec(`物品 ID · ${c}`, list.map(i => cell(i.id, itemLink(i), i.name)));
+    }
+    const types = [...new Set(db.magicList.map(m => m.type))];
+    for (const t of types)
+      html += sec(`魔法 ID · ${esc(t)}`, db.magicList.filter(m => m.type === t).map(m => cell(m.id, magicLink(m), m.name)));
+    el.insertAdjacentHTML('beforeend', html);
+    // 按名称（繁体输入先转简体）或 ID 精确匹配过滤
+    const search = el.querySelector('#id-search');
+    search.addEventListener('input', () => {
+      const q = FD2Lang.toSimp(search.value.trim());
+      el.querySelectorAll('.id-cell').forEach(c =>
+        c.style.display = !q || c.dataset.name.includes(q) || c.querySelector('code').textContent === q ? '' : 'none');
+      // 没有匹配项的分类整段隐藏
+      el.querySelectorAll('.id-sec').forEach(s =>
+        s.style.display = [...s.querySelectorAll('.id-cell')].some(c => c.style.display !== 'none') ? '' : 'none');
+    });
+  }
+
+  window.FD2Codex = { load, renderUnits, renderUnit, renderItems, renderMagics, renderCheatIds,
     unitLink, itemLink, magicLink, linkUnitName, linkItemName, linkifyText, get db() { return db; } };
 })();

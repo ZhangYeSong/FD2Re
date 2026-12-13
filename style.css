@@ -387,3 +387,8 @@ h3 small { font-size: 13px; font-weight: normal; color: #888; margin-left: 6px; 
 .lang-toggle { margin-left: auto; flex-shrink: 0; display: flex; padding: 2px; border: 1px solid rgba(255,255,255,.35); border-radius: 14px; background: none; cursor: pointer; }
 .lang-toggle span { padding: 2px 10px; border-radius: 12px; font-size: 13px; color: rgba(255,255,255,.7); }
 .lang-toggle span.on { background: #fff; color: #1a1a2e; font-weight: 700; }
+
+/* 秘籍页 ID 查询表 */
+.id-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 8px 0 16px; }
+.id-cell { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-bottom: 1px dashed rgba(0,0,0,.08); font-size: 14px; }
+.id-cell code { min-width: 3.2em; text-align: right; color: #888; font-size: 13px; }
