@@ -1,0 +1,328 @@
+{
+ "n": 37,
+ "title": "第三十七章 魔族之王",
+ "prebattle": [],
+ "town": {
+  "name": "第三十七章 魔族之王",
+  "shops": {
+   "道具店": [
+    {
+     "name": "神圣之水",
+     "kind": "道具",
+     "price": 800,
+     "stat": "回复HP 999"
+    },
+    {
+     "name": "水晶粒",
+     "kind": "道具",
+     "price": 5000,
+     "stat": "回复MP 200"
+    }
+   ]
+  }
+ },
+ "battles": [
+  {
+   "kind": "battle",
+   "label": "第三十七章 · 魔族之王",
+   "scene": "B037",
+   "victory": "击败卡尔根",
+   "defeat": "亚齐梅吉死亡",
+   "maxTurns": 0,
+   "map": {
+    "img": "maps/BattleMap25.png",
+    "w": 25,
+    "h": 53
+   },
+   "births": [
+    {
+     "i": 0,
+     "x": 10,
+     "y": 7,
+     "fixed": "亚齐梅吉"
+    },
+    {
+     "i": 1,
+     "x": 14,
+     "y": 7,
+     "fixed": "达克塞"
+    }
+   ],
+   "party": [
+    {
+     "name": "亚齐梅吉",
+     "icon": "icons/u29.png"
+    },
+    {
+     "name": "达克塞",
+     "icon": "icons/u28.png"
+    }
+   ],
+   "units": [
+    {
+     "name": "卡尔根",
+     "career": "未知",
+     "lv": 20,
+     "camp": "Enemy",
+     "hp": 2400,
+     "mp": 120,
+     "at": 910,
+     "df": 650,
+     "hit": 240,
+     "ev": 130,
+     "mv": 6,
+     "weapon": "魔焰波",
+     "armor": "元素护体",
+     "drops": [],
+     "magics": [
+      "神雷术"
+     ],
+     "x": 12,
+     "y": 10,
+     "icon": "icons/u1089.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    }
+   ],
+   "reinforce": [
+    {
+     "name": "兰斯洛特",
+     "career": "圣骑士",
+     "lv": 1,
+     "camp": "Player",
+     "hp": 281,
+     "mp": 0,
+     "at": 478,
+     "df": 155,
+     "hit": 151,
+     "ev": 56,
+     "mv": 8,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [
+      "梨花乱舞"
+     ],
+     "x": 11,
+     "y": 4,
+     "icon": "icons/u7.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    },
+    {
+     "name": "黑龙王",
+     "career": "未知",
+     "lv": 1,
+     "camp": "Enemy",
+     "hp": 200,
+     "mp": 200,
+     "at": 305,
+     "df": 46,
+     "hit": 104,
+     "ev": 9,
+     "mv": 5,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [
+      "神雷术"
+     ],
+     "x": 13,
+     "y": 11,
+     "icon": "icons/u1091.png",
+     "strategy": "进攻",
+     "fly": true,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    },
+    {
+     "name": "索尔",
+     "career": "剑士",
+     "lv": 1,
+     "camp": "Player",
+     "hp": 42,
+     "mp": 0,
+     "at": 286,
+     "df": 40,
+     "hit": 102,
+     "ev": 7,
+     "mv": 4,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [],
+     "x": 12,
+     "y": 5,
+     "icon": "icons/u0.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    },
+    {
+     "name": "约拿",
+     "career": "圣者",
+     "lv": 1,
+     "camp": "Player",
+     "hp": 220,
+     "mp": 140,
+     "at": 368,
+     "df": 120,
+     "hit": 137,
+     "ev": 42,
+     "mv": 4,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [
+      "圣光弹",
+      "回复术",
+      "再生术",
+      "防御术",
+      "速度术",
+      "解毒术",
+      "祛麻术",
+      "封咒术"
+     ],
+     "x": 13,
+     "y": 4,
+     "icon": "icons/u21.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    },
+    {
+     "name": "达克妮丝",
+     "career": "盗贼",
+     "lv": 1,
+     "camp": "Enemy",
+     "hp": 60,
+     "mp": 0,
+     "at": 300,
+     "df": 46,
+     "hit": 104,
+     "ev": 9,
+     "mv": 4,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [],
+     "x": 11,
+     "y": 11,
+     "icon": "icons/u1090.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    },
+    {
+     "name": "希莉亚",
+     "career": "弓兵",
+     "lv": 1,
+     "camp": "Player",
+     "hp": 32,
+     "mp": 0,
+     "at": 285,
+     "df": 38,
+     "hit": 102,
+     "ev": 7,
+     "mv": 4,
+     "weapon": "大地之剑",
+     "armor": "夜行装",
+     "drops": [],
+     "magics": [],
+     "x": 12,
+     "y": 4,
+     "icon": "icons/u8.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "B037_END",
+     "autoJoin": true,
+     "flagText": "击败卡尔根后出现"
+    }
+   ],
+   "chests": [
+    {
+     "item": "神圣之水",
+     "qty": 1,
+     "hidden": false,
+     "x": 18,
+     "y": 36,
+     "stat": "回复HP 999"
+    },
+    {
+     "item": "魔力水晶",
+     "qty": 1,
+     "hidden": false,
+     "x": 2,
+     "y": 18,
+     "stat": "MP上限+20"
+    },
+    {
+     "item": "风精之羽",
+     "qty": 1,
+     "hidden": false,
+     "x": 5,
+     "y": 27,
+     "stat": "移动+1"
+    },
+    {
+     "item": "大地装甲",
+     "qty": 1,
+     "hidden": false,
+     "x": 2,
+     "y": 46,
+     "stat": "防280"
+    },
+    {
+     "item": "金币",
+     "qty": 20000,
+     "hidden": false,
+     "x": 17,
+     "y": 22,
+     "stat": "用于交易的金币。"
+    },
+    {
+     "item": "冲击手臂",
+     "qty": 1,
+     "hidden": false,
+     "x": 18,
+     "y": 17,
+     "stat": "攻360 命中100 射程1-2"
+    }
+   ],
+   "flagOn": false
+  }
+ ]
+}

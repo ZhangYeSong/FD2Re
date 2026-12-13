@@ -1,0 +1,752 @@
+{
+ "n": 38,
+ "title": "第三十八章 恋人重逢",
+ "prebattle": [],
+ "town": null,
+ "battles": [
+  {
+   "kind": "battle",
+   "label": "第三十八章 · 恋人重逢",
+   "scene": "B038",
+   "victory": "敌方全灭",
+   "defeat": "索尔死亡",
+   "maxTurns": 0,
+   "map": {
+    "img": "maps/BattleMap38.png",
+    "w": 80,
+    "h": 80
+   },
+   "births": [
+    {
+     "i": 0,
+     "x": 39,
+     "y": 59,
+     "fixed": "索尔"
+    },
+    {
+     "i": 2,
+     "x": 22,
+     "y": 52,
+     "fixed": "亚雷斯"
+    },
+    {
+     "i": 3,
+     "x": 21,
+     "y": 27,
+     "fixed": "盖亚"
+    },
+    {
+     "i": 4,
+     "x": 59,
+     "y": 39,
+     "fixed": "哈诺"
+    },
+    {
+     "i": 5,
+     "x": 39,
+     "y": 60,
+     "fixed": "希莉亚"
+    },
+    {
+     "i": 6,
+     "x": 38,
+     "y": 19,
+     "fixed": "铁诺"
+    },
+    {
+     "i": 7,
+     "x": 38,
+     "y": 60,
+     "fixed": "玛琳"
+    },
+    {
+     "i": 8,
+     "x": 22,
+     "y": 26,
+     "fixed": "贝克威"
+    },
+    {
+     "i": 9,
+     "x": 39,
+     "y": 19,
+     "fixed": "凯丽"
+    },
+    {
+     "i": 10,
+     "x": 22,
+     "y": 53,
+     "fixed": "洛娜"
+    },
+    {
+     "i": 11,
+     "x": 19,
+     "y": 39,
+     "fixed": "莱汀"
+    },
+    {
+     "i": 12,
+     "x": 40,
+     "y": 60,
+     "fixed": "索菲亚"
+    },
+    {
+     "i": 13,
+     "x": 21,
+     "y": 26,
+     "fixed": "珊"
+    },
+    {
+     "i": 14,
+     "x": 21,
+     "y": 53,
+     "fixed": "米亚斯多德"
+    },
+    {
+     "i": 15,
+     "x": 59,
+     "y": 38,
+     "fixed": "哈瓦特"
+    },
+    {
+     "i": 16,
+     "x": 18,
+     "y": 38,
+     "fixed": "蜜蒂"
+    },
+    {
+     "i": 17,
+     "x": 21,
+     "y": 28,
+     "fixed": "凯拉斯"
+    },
+    {
+     "i": 18,
+     "x": 55,
+     "y": 53,
+     "fixed": "约拿"
+    },
+    {
+     "i": 19,
+     "x": 56,
+     "y": 52,
+     "fixed": "兰斯洛特"
+    },
+    {
+     "i": 20,
+     "x": 57,
+     "y": 26,
+     "fixed": "巴拿罗西亚"
+    },
+    {
+     "i": 21,
+     "x": 22,
+     "y": 54,
+     "fixed": "谢多"
+    },
+    {
+     "i": 22,
+     "x": 60,
+     "y": 39,
+     "fixed": "达克塞"
+    },
+    {
+     "i": 23,
+     "x": 56,
+     "y": 27,
+     "fixed": "希尔法"
+    },
+    {
+     "i": 24,
+     "x": 57,
+     "y": 27,
+     "fixed": "罗兰"
+    },
+    {
+     "i": 25,
+     "x": 18,
+     "y": 39,
+     "fixed": "莎拉"
+    },
+    {
+     "i": 26,
+     "x": 55,
+     "y": 52,
+     "fixed": "卡里斯"
+    },
+    {
+     "i": 27,
+     "x": 18,
+     "y": 40,
+     "fixed": "罗德曼"
+    },
+    {
+     "i": 28,
+     "x": 56,
+     "y": 26,
+     "fixed": "圣寇拉斯"
+    },
+    {
+     "i": 29,
+     "x": 60,
+     "y": 38,
+     "fixed": "亚齐梅吉"
+    },
+    {
+     "i": 30,
+     "x": 56,
+     "y": 53,
+     "fixed": "沃德"
+    },
+    {
+     "i": 31,
+     "x": 39,
+     "y": 20,
+     "fixed": "塞可邦勒"
+    }
+   ],
+   "party": [
+    {
+     "name": "索尔",
+     "icon": "icons/u0.png"
+    },
+    {
+     "name": "亚雷斯",
+     "icon": "icons/u4.png"
+    },
+    {
+     "name": "盖亚",
+     "icon": "icons/u30.png"
+    },
+    {
+     "name": "哈诺",
+     "icon": "icons/u1.png"
+    },
+    {
+     "name": "希莉亚",
+     "icon": "icons/u8.png"
+    },
+    {
+     "name": "铁诺",
+     "icon": "icons/u2.png"
+    },
+    {
+     "name": "玛琳",
+     "icon": "icons/u10.png"
+    },
+    {
+     "name": "贝克威",
+     "icon": "icons/u13.png"
+    },
+    {
+     "name": "凯丽",
+     "icon": "icons/u12.png"
+    },
+    {
+     "name": "洛娜",
+     "icon": "icons/u5.png"
+    },
+    {
+     "name": "莱汀",
+     "icon": "icons/u6.png"
+    },
+    {
+     "name": "索菲亚",
+     "icon": "icons/u11.png"
+    },
+    {
+     "name": "珊",
+     "icon": "icons/u14.png"
+    },
+    {
+     "name": "米亚斯多德",
+     "icon": "icons/u17.png"
+    },
+    {
+     "name": "哈瓦特",
+     "icon": "icons/u3.png"
+    },
+    {
+     "name": "蜜蒂",
+     "icon": "icons/u18.png"
+    },
+    {
+     "name": "凯拉斯",
+     "icon": "icons/u16.png"
+    },
+    {
+     "name": "约拿",
+     "icon": "icons/u21.png"
+    },
+    {
+     "name": "兰斯洛特",
+     "icon": "icons/u7.png"
+    },
+    {
+     "name": "巴拿罗西亚",
+     "icon": "icons/u27.png"
+    },
+    {
+     "name": "谢多",
+     "icon": "icons/u25.png"
+    },
+    {
+     "name": "达克塞",
+     "icon": "icons/u28.png"
+    },
+    {
+     "name": "希尔法",
+     "icon": "icons/u24.png"
+    },
+    {
+     "name": "罗兰",
+     "icon": "icons/u23.png"
+    },
+    {
+     "name": "莎拉",
+     "icon": "icons/u20.png"
+    },
+    {
+     "name": "卡里斯",
+     "icon": "icons/u22.png"
+    },
+    {
+     "name": "罗德曼",
+     "icon": "icons/u19.png"
+    },
+    {
+     "name": "圣寇拉斯",
+     "icon": "icons/u26.png"
+    },
+    {
+     "name": "亚齐梅吉",
+     "icon": "icons/u29.png"
+    },
+    {
+     "name": "沃德",
+     "icon": "icons/u31.png"
+    },
+    {
+     "name": "塞可邦勒",
+     "icon": "icons/u15.png"
+    }
+   ],
+   "units": [
+    {
+     "name": "邪恶萨卡",
+     "career": "圣战士",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 50000,
+     "mp": 0,
+     "at": 900,
+     "df": 480,
+     "hit": 295,
+     "ev": 195,
+     "mv": 4,
+     "weapon": "光之斧",
+     "armor": "铠甲",
+     "drops": [],
+     "magics": [],
+     "x": 50,
+     "y": 26,
+     "icon": "icons/u1082.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶冰魔神",
+     "career": "未知",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 4800,
+     "mp": 600,
+     "at": 800,
+     "df": 560,
+     "hit": 256,
+     "ev": 176,
+     "mv": 3,
+     "weapon": "激水炮",
+     "armor": "精灵披风",
+     "drops": [],
+     "magics": [
+      "神恩术",
+      "攻击术",
+      "防御术"
+     ],
+     "x": 49,
+     "y": 52,
+     "icon": "icons/u1084.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶地魔神",
+     "career": "未知",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 4500,
+     "mp": 420,
+     "at": 900,
+     "df": 600,
+     "hit": 267,
+     "ev": 137,
+     "mv": 2,
+     "weapon": "巨岩手臂",
+     "armor": "巨岩铠",
+     "drops": [],
+     "magics": [
+      "碎岩术",
+      "裂地术"
+     ],
+     "x": 29,
+     "y": 52,
+     "icon": "icons/u1083.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "卡尔根",
+     "career": "未知",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 3600,
+     "mp": 180,
+     "at": 1240,
+     "df": 850,
+     "hit": 300,
+     "ev": 190,
+     "mv": 6,
+     "weapon": "魔焰波",
+     "armor": "元素护体",
+     "drops": [],
+     "magics": [
+      "神雷术"
+     ],
+     "x": 39,
+     "y": 54,
+     "icon": "icons/u1089.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "大邪神",
+     "career": "未知",
+     "lv": 99,
+     "camp": "Enemy",
+     "hp": 30000,
+     "mp": 3000,
+     "at": 1500,
+     "df": 1300,
+     "hit": 350,
+     "ev": 160,
+     "mv": 0,
+     "weapon": "死亡之焰",
+     "armor": "虚无护甲",
+     "drops": [],
+     "magics": [
+      "邪神之力"
+     ],
+     "x": 39,
+     "y": 40,
+     "icon": "icons/u1092.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "达克妮丝",
+     "career": "盗贼",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 1800,
+     "mp": 0,
+     "at": 920,
+     "df": 500,
+     "hit": 240,
+     "ev": 130,
+     "mv": 4,
+     "weapon": "龙神剑",
+     "armor": "雷神服",
+     "drops": [],
+     "magics": [],
+     "x": 42,
+     "y": 38,
+     "icon": "icons/u1090.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶空魔神",
+     "career": "未知",
+     "lv": 40,
+     "camp": "Enemy",
+     "hp": 12000,
+     "mp": 8000,
+     "at": 960,
+     "df": 620,
+     "hit": 317,
+     "ev": 177,
+     "mv": 5,
+     "weapon": "空雷震",
+     "armor": "虚无护甲",
+     "drops": [],
+     "magics": [
+      "天火术",
+      "神雷术",
+      "风云再起"
+     ],
+     "x": 39,
+     "y": 43,
+     "icon": "icons/u1087.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶风魔神",
+     "career": "未知",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 4350,
+     "mp": 840,
+     "at": 890,
+     "df": 500,
+     "hit": 286,
+     "ev": 166,
+     "mv": 5,
+     "weapon": "风牙斩",
+     "armor": "魔神甲",
+     "drops": [],
+     "magics": [
+      "神雷术"
+     ],
+     "x": 25,
+     "y": 38,
+     "icon": "icons/u1085.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶火魔神",
+     "career": "未知",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 4200,
+     "mp": 750,
+     "at": 970,
+     "df": 520,
+     "hit": 286,
+     "ev": 176,
+     "mv": 4,
+     "weapon": "魔焰波",
+     "armor": "元素护体",
+     "drops": [],
+     "magics": [
+      "天火术"
+     ],
+     "x": 53,
+     "y": 38,
+     "icon": "icons/u1086.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "黑龙王",
+     "career": "未知",
+     "lv": 40,
+     "camp": "Enemy",
+     "hp": 8000,
+     "mp": 8000,
+     "at": 1400,
+     "df": 730,
+     "hit": 280,
+     "ev": 170,
+     "mv": 5,
+     "weapon": "黑龙剑",
+     "armor": "虚无护甲",
+     "drops": [],
+     "magics": [
+      "神雷术"
+     ],
+     "x": 36,
+     "y": 38,
+     "icon": "icons/u1091.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶玛尔",
+     "career": "圣战士",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 2700,
+     "mp": 0,
+     "at": 800,
+     "df": 1000,
+     "hit": 261,
+     "ev": 176,
+     "mv": 5,
+     "weapon": "雷神鞭",
+     "armor": "雷神服",
+     "drops": [],
+     "magics": [],
+     "x": 39,
+     "y": 25,
+     "icon": "icons/u1081.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    },
+    {
+     "name": "邪恶卡特那",
+     "career": "盗贼",
+     "lv": 30,
+     "camp": "Enemy",
+     "hp": 1500,
+     "mp": 0,
+     "at": 1220,
+     "df": 440,
+     "hit": 286,
+     "ev": 176,
+     "mv": 4,
+     "weapon": "龙神剑",
+     "armor": "雷神服",
+     "drops": [],
+     "magics": [],
+     "x": 28,
+     "y": 26,
+     "icon": "icons/u1080.png",
+     "strategy": "防守",
+     "fly": false,
+     "battleId": 0,
+     "turn": null,
+     "turnState": null,
+     "flag": null,
+     "autoJoin": false
+    }
+   ],
+   "reinforce": [
+    {
+     "name": "悠妮",
+     "career": "法师",
+     "lv": 40,
+     "camp": "Player",
+     "hp": 223,
+     "mp": 164,
+     "at": 270,
+     "df": 160,
+     "hit": 130,
+     "ev": 50,
+     "mv": 4,
+     "weapon": "封咒杖",
+     "armor": "精灵披风",
+     "drops": [],
+     "magics": [
+      "火炎术",
+      "攻击术",
+      "烈焰术",
+      "施毒术",
+      "炎龙术",
+      "麻痹术"
+     ],
+     "x": 39,
+     "y": 35,
+     "icon": "icons/u9.png",
+     "strategy": "进攻",
+     "fly": false,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "T038_STAGE2",
+     "autoJoin": false,
+     "flagText": "击败大邪神后出现（第二阶段）"
+    },
+    {
+     "name": "死亡之神",
+     "career": "未知",
+     "lv": 999,
+     "camp": "Enemy",
+     "hp": 50000,
+     "mp": 9999,
+     "at": 1115,
+     "df": 1300,
+     "hit": 250,
+     "ev": 160,
+     "mv": 0,
+     "weapon": "拳头",
+     "armor": "虚无护甲",
+     "drops": [],
+     "magics": [
+      "邪神之力",
+      "魔焰滔天"
+     ],
+     "x": 39,
+     "y": 40,
+     "icon": "icons/u1093.png",
+     "strategy": "防守",
+     "fly": true,
+     "battleId": 0,
+     "turn": 99,
+     "turnState": "我方回合",
+     "flag": "T038_STAGE2",
+     "autoJoin": false,
+     "flagText": "击败大邪神后出现（第二阶段）"
+    }
+   ],
+   "chests": [],
+   "flagOn": false
+  }
+ ]
+}

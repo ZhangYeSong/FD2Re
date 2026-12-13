@@ -14,14 +14,24 @@
     <span></span><span></span><span></span>
   </button>
   <span class="site-title">炎龙骑士团2 Unity重置版</span>
+  <button class="lang-toggle" id="lang-toggle" aria-label="简繁切换"></button>
 </header>
 
 <div class="overlay" id="overlay"></div>
 
+<div class="float-nav" id="float-nav">
+  <button id="nav-back" title="后退" aria-label="后退">‹</button>
+  <button id="nav-fwd" title="前进" aria-label="前进">›</button>
+  <button id="nav-top" title="回到顶部" aria-label="回到顶部">︿</button>
+</div>
+
 <div class="layout">
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-nav">
-      <a href="?page=guide"     data-page="guide">📖 简易攻略</a>
+      <a href="?page=level"     data-page="level">🗺️ 关卡攻略</a>
+      <a href="?page=units"     data-page="units">👥 人物图鉴</a>
+      <a href="?page=items"     data-page="items">🎒 物品图鉴</a>
+      <a href="?page=magics"    data-page="magics">✨ 魔法特技</a>
       <a href="?page=changelog" data-page="changelog">📋 更新日志</a>
       <a href="?page=download"  data-page="download">⬇️ 游戏下载</a>
       <a href="?page=links"     data-page="links">🔗 友情链接</a>
@@ -39,6 +49,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="lang.js"></script>
+<script src="codex.js"></script>
+<script src="levels.js"></script>
 <script>
   const renderer = new marked.Renderer();
   renderer.link = ({ href, title, tokens }) => {
@@ -49,67 +62,104 @@
   marked.use({ renderer });
 </script>
 <script>
-  const pages = { guide: 'content/guide.md', changelog: 'content/changelog.md', download: 'content/download.md', links: 'content/links.md' };
-  const defaultPage = 'guide';
+  const pages = { basics: 'content/basics.md', changelog: 'content/changelog.md', download: 'content/download.md', links: 'content/links.md' };
+  // 动态页面：参数 q 为 URLSearchParams
+  const views = {
+    level:   (el, q) => q.get('ch') ? FD2Levels.renderLevel(el, +q.get('ch')) : FD2Levels.renderLevelIndex(el),
+    units:   (el, q) => FD2Codex.renderUnits(el, q.get('tab')),
+    enemies: el => FD2Codex.renderUnits(el, 'enemies'),   // 旧链接兼容
+    unit:    (el, q) => FD2Codex.renderUnit(el, +q.get('id')),
+    items:   (el, q) => FD2Codex.renderItems(el, q.get('id')),
+    magics:  (el, q) => FD2Codex.renderMagics(el, q.get('id')),
+  };
+  // 子页面在侧边栏高亮哪一项
+  const navOf = page => page === 'unit' || page === 'enemies' ? 'units' : page === 'basics' ? 'level' : page;
+  const defaultPage = 'level';
 
   const contentEl = document.getElementById('content');
   const sidebarEl = document.getElementById('sidebar');
   const overlayEl = document.getElementById('overlay');
   const hamburgerEl = document.getElementById('hamburger');
 
-  function getPage() {
-    const p = new URLSearchParams(location.search).get('page');
-    return pages[p] ? p : defaultPage;
-  }
-
-  function setActiveLink(page) {
-    document.querySelectorAll('.sidebar-nav a').forEach(a => {
-      a.classList.toggle('active', a.dataset.page === page);
-    });
-  }
-
   function closeSidebar() {
     sidebarEl.classList.remove('open');
     overlayEl.classList.remove('open');
   }
 
-  async function loadPage(page) {
-    setActiveLink(page);
+  // 给每条历史记录编号，悬浮按钮据此判断能否后退/前进
+  let maxIdx = +(sessionStorage.getItem('navMax') || 0);
+  if (!history.state || history.state.i == null) {
+    history.replaceState({ i: 0 }, '');
+    maxIdx = 0;
+    sessionStorage.setItem('navMax', 0);
+  }
+  function updateNavButtons() {
+    const i = history.state?.i ?? 0;
+    document.getElementById('nav-back').disabled = i <= 0;
+    document.getElementById('nav-fwd').disabled = i >= maxIdx;
+  }
+  function pushNav(href) {
+    const i = (history.state?.i ?? 0) + 1;
+    maxIdx = i;  // 新导航会截断“前进”历史
+    sessionStorage.setItem('navMax', maxIdx);
+    history.pushState({ i }, '', href);
+  }
+  document.getElementById('nav-back').addEventListener('click', () => history.back());
+  document.getElementById('nav-fwd').addEventListener('click', () => history.forward());
+  document.getElementById('nav-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => document.getElementById('nav-top').classList.toggle('show', window.scrollY > 400), { passive: true });
+
+  async function loadPage() {
+    updateNavButtons();
+    const q = new URLSearchParams(location.search);
+    let page = q.get('page');
+    if (!(page in pages) && !(page in views)) page = defaultPage;
+    const nav = navOf(page);
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.toggle('active', a.dataset.page === nav));
+    contentEl.classList.toggle('wide', page in views);
     contentEl.innerHTML = '<p class="status-msg">加载中…</p>';
     try {
-      const res = await fetch(pages[page]);
-      if (!res.ok) throw new Error(res.status);
-      const md = await res.text();
-      contentEl.innerHTML = marked.parse(md);
-      window.scrollTo(0, 0);
+      if (page in views) {
+        window.scrollTo(0, 0);
+        await views[page](contentEl, q);
+      } else {
+        const res = await fetch(pages[page]);
+        if (!res.ok) throw new Error(res.status);
+        contentEl.innerHTML = marked.parse(await res.text());
+        window.scrollTo(0, 0);
+      }
     } catch (e) {
+      console.error(e);
       contentEl.innerHTML = '<p class="status-msg">内容加载失败，请刷新重试。</p>';
     }
   }
 
-  // Intercept sidebar nav clicks for SPA-style navigation
-  document.querySelectorAll('.sidebar-nav a').forEach(a => {
-    a.addEventListener('click', e => {
+  // 站内链接（侧边栏、图鉴跳转、关卡导航）走 SPA 导航；页内锚点照常
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('#')) {
       e.preventDefault();
-      const page = a.dataset.page;
-      history.pushState({page}, '', `?page=${page}`);
-      loadPage(page);
-      closeSidebar();
-    });
+      document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (!href.startsWith('?page=')) return;
+    e.preventDefault();
+    pushNav(href);
+    loadPage();
+    closeSidebar();
   });
 
-  // Browser back/forward
-  window.addEventListener('popstate', () => loadPage(getPage()));
+  window.addEventListener('popstate', loadPage);
 
-  // Hamburger
   hamburgerEl.addEventListener('click', () => {
     sidebarEl.classList.toggle('open');
     overlayEl.classList.toggle('open');
   });
   overlayEl.addEventListener('click', closeSidebar);
 
-  // Initial load
-  loadPage(getPage());
+  loadPage();
 </script>
 </body>
 </html>
