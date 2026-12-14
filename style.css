@@ -392,3 +392,6 @@ h3 small { font-size: 13px; font-weight: normal; color: #888; margin-left: 6px; 
 .id-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 8px 0 16px; }
 .id-cell { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-bottom: 1px dashed rgba(0,0,0,.08); font-size: 14px; }
 .id-cell code { min-width: 3.2em; text-align: right; color: #888; font-size: 13px; }
+
+/* 人物页转职补充说明 */
+.unit-page .note { margin: 8px 0; padding: 8px 12px; border-left: 3px solid #c9a227; background: rgba(201,162,39,.08); border-radius: 4px; font-size: 14px; line-height: 1.7; }

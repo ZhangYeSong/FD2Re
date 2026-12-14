@@ -168,6 +168,15 @@
     return out;
   }
 
+  // 转职路线文字：单线用 →，分叉写成（A / B 二选一），可嵌套
+  function routeOf(f, fmt, seen = new Set()) {
+    seen.add(f.id);
+    const next = f.promotions.map(p => db.units.get(p.to)).filter(t => t && !seen.has(t.id));
+    if (!next.length) return fmt(f);
+    const subs = next.map(t => routeOf(t, fmt, seen));
+    return `${fmt(f)} → ${subs.length === 1 ? subs[0] : `（${subs.join(' / ')} 二选一）`}`;
+  }
+
   async function renderUnits(el, tab) {
     await load();
     tab = ['players', 'enemies', 'npcs'].includes(tab) ? tab : 'players';
@@ -180,11 +189,11 @@
     const playerGrid = `<p class="muted">我方全部 ${roots.length} 名角色，按加入顺序排列。点开可查看成长、技能及学习方式、转职路线和等级属性估算。</p>
       <div class="cx-grid">${roots.map(u => {
         const j = firstJoin(u);
-        const forms = formsOf(u).slice(1).map(f => f.career.name).join(' / ');
+        const route = u.promotions.length ? routeOf(u, f => esc(f.career.name)) : esc(u.career.name);
         return `<a class="cx-card" href="${unitHref(u.id)}">
           ${u.avatar ? `<img class="av" src="${BASE + u.avatar}" alt="">` : `<img class="av px" src="${BASE + u.icon}" alt="">`}
           <div><div class="nm">${esc(u.key)}</div>
-          <div class="muted small">${esc(u.race)} · ${esc(u.career.name)}${forms ? ' → ' + esc(forms) : ''}</div>
+          <div class="muted small">${esc(u.race)} · ${route}</div>
           <div class="muted small">${j ? esc(j.where) : ''}</div></div></a>`;
       }).join('')}</div>`;
     const row = u => {
@@ -261,6 +270,14 @@
       <p class="muted small">转职后等级回到 1，属性在原有基础上增加上表数值；新职业中「初始」习得的技能转职时直接学会。</p>`;
   }
 
+  // 个别角色转职的补充说明（数据里体现不出来的获取途径等）
+  const PROMO_NOTES = {
+    0: () => {
+      const it = n => itemLink(db.itemByName.get(n)), mg = n => magicLink(db.magicByName.get(n));
+      return `<div class="note"><b>英雄王（二次转职）：</b>先用${it('勇者徽章')}从剑士转职为英雄，英雄 Lv20 时再用${it('英雄之证')}转职为英雄王。英雄之证来自<a href="?page=level&ch=5">第五章</a>战前支线「讨伐兽人强盗」：支线结束后把宝箱里的钻石归还给村民获得。英雄王等级上限为 1，转职后不再升级；转职时 HP+500、MP+100、攻击+50、防御+50，并习得被动技能${mg('英雄光环')}（全体友军防御+50）。</div>`;
+    },
+  };
+
   async function renderUnit(el, id) {
     await load();
     const u0 = db.units.get(id);
@@ -278,7 +295,8 @@
           <div class="chips"><span class="chip">${esc(root.race)}</span><span class="chip">${esc(root.career.name)}</span>
           ${root.fly ? '<span class="chip">飞行</span>' : ''}<span class="chip">移动 ${root.mv}</span></div>
           ${joins ? `<p><b>加入：</b>${joins}</p>` : ''}
-          ${forms.length > 1 ? `<p><b>转职路线：</b>${forms.map(f => `<a href="#form-${f.id}" class="cx-link">${esc(f.career.name)}</a>`).join(' → ')}</p>` : ''}
+          ${forms.length > 1 ? `<p><b>转职路线：</b>${routeOf(root, f => `<a href="#form-${f.id}" class="cx-link">${esc(f.career.name)}</a>`)}</p>` : ''}
+          ${PROMO_NOTES[root.id] ? PROMO_NOTES[root.id]() : ''}
           ${exclusive.length ? `<p><b>专属装备：</b>${exclusive.map(i => itemLink(i)).join('、')}</p>` : ''}
         </div>
       </div>`;
@@ -288,6 +306,7 @@
         <h2>${idx === 0 ? '初始职业' : '转职'} · ${esc(f.career.name)}</h2>
         ${careerChips(f.career)}
         <h3>属性与成长</h3>${growTable(f)}
+        ${f.career.maxLv === 1 ? `<div class="note">${esc(f.career.name)}等级上限为 1，转职后不会再升级，上表中的成长数值实际不会生效。</div>` : ''}
         ${idx === 0 ? calculator(f) : ''}
         ${promoBlock(f)}
       </section>`;
